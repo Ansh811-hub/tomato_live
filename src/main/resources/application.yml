@@ -1,0 +1,118 @@
+spring:
+  application:
+    name: tomato-live
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:tomato_live}?sslmode=${DB_SSL_MODE:prefer}}
+    username: ${DB_USERNAME:tomato}
+    password: ${DB_PASSWORD:tomato_dev_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: ${JPA_SHOW_SQL:true}
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_SSL_ENABLED:false}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:1s}
+      timeout: ${REDIS_TIMEOUT:1s}
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  # Respect X-Forwarded-* headers only from a trusted reverse proxy (e.g., Vercel / load balancer).
+  # Defaults to 'none' locally so arbitrary clients cannot spoof IP/scheme without a proxy.
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:none}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{requestId:-}] [%thread] %logger{36} - %msg%n"
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:tomato-live}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  cors:
+    # Comma-separated explicit allowed origins (never wildcard with credentials).
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+rider:
+  location:
+    offline-threshold-seconds: ${RIDER_OFFLINE_THRESHOLD_SECONDS:60}
+    state-ttl-seconds: ${RIDER_STATE_TTL_SECONDS:120}
+    cleanup-batch-size: ${RIDER_CLEANUP_BATCH_SIZE:500}
+    max-search-candidates: ${RIDER_MAX_SEARCH_CANDIDATES:200}
+    key-prefix: ${RIDER_LOCATION_KEY_PREFIX:}
+
+dispatch:
+  default-rider-capacity: ${DISPATCH_DEFAULT_RIDER_CAPACITY:2}
+  offer-ttl-seconds: ${DISPATCH_OFFER_TTL_SECONDS:30}
+  initial-radius-km: ${DISPATCH_INITIAL_RADIUS_KM:2.0}
+  radius-step-km: ${DISPATCH_RADIUS_STEP_KM:2.0}
+  max-radius-km: ${DISPATCH_MAX_RADIUS_KM:10.0}
+  max-attempts: ${DISPATCH_MAX_ATTEMPTS:5}
+  retry-delay-seconds: ${DISPATCH_RETRY_DELAY_SECONDS:10}
+  job-batch-size: ${DISPATCH_JOB_BATCH_SIZE:20}
+  offer-expiry-batch-size: ${DISPATCH_OFFER_EXPIRY_BATCH_SIZE:50}
+  claim-lease-seconds: ${DISPATCH_CLAIM_LEASE_SECONDS:15}
+  candidate-search-limit: ${DISPATCH_CANDIDATE_SEARCH_LIMIT:50}
+  default-pickup-latitude: ${DISPATCH_DEFAULT_PICKUP_LAT:28.6279}
+  default-pickup-longitude: ${DISPATCH_DEFAULT_PICKUP_LNG:77.3649}
+  worker:
+    enabled: ${DISPATCH_WORKER_ENABLED:false}
+    poll-interval-ms: ${DISPATCH_WORKER_POLL_INTERVAL_MS:1000}
+
+tracking:
+  average-speed-kmh: ${TRACKING_AVG_SPEED_KMH:25.0}
+  prep-delay-minutes: ${TRACKING_PREP_DELAY_MINUTES:12}
+  pickup-delay-minutes: ${TRACKING_PICKUP_DELAY_MINUTES:5}
+  sse-timeout-ms: ${TRACKING_SSE_TIMEOUT_MS:300000}
+  heartbeat-interval-seconds: ${TRACKING_HEARTBEAT_INTERVAL_SECONDS:15}
+  max-connections: ${TRACKING_MAX_CONNECTIONS:1000}
+  channel-prefix: ${TRACKING_CHANNEL_PREFIX:tracking:order:}
+
+payment:
+  webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
+  webhook-tolerance-seconds: ${PAYMENT_WEBHOOK_TOLERANCE_SECONDS:300}
+  default-currency: ${PAYMENT_DEFAULT_CURRENCY:INR}
+  mock-complete:
+    enabled: ${PAYMENT_MOCK_COMPLETE_ENABLED:false}
+
+support:
+  llm:
+    enabled: ${LLM_ENABLED:false}
+    api-url: ${LLM_API_URL:https://api.openai.com/v1/chat/completions}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:gpt-4o-mini}
+    max-tokens: ${LLM_MAX_TOKENS:350}
+    timeout-ms: ${LLM_TIMEOUT_MS:8000}
+    max-tool-iterations: ${LLM_MAX_TOOL_ITERATIONS:4}
+    max-message-length: ${LLM_MAX_MESSAGE_LENGTH:1000}
+    rate-limit-per-minute: ${LLM_RATE_LIMIT_PER_MINUTE:20}
+    max-history-messages: ${LLM_MAX_HISTORY_MESSAGES:20}
+
+eval:
+  actors:
+    enabled: ${EVAL_ACTORS_ENABLED:false}

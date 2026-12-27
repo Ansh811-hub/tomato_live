@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Shadows (restrained, monochrome) */
+  --shadow-subtle: 0 1px 2px 0 rgb(9 9 9 / 0.04);
+  --shadow-elevated: 0 8px 24px -6px rgb(9 9 9 / 0.12);
+
+  /* Semantic monochrome tokens bound to CSS custom properties */
+  --color-bg: var(--tl-bg);
+  --color-surface: var(--tl-surface);
+  --color-surface-subtle: var(--tl-surface-subtle);
+  --color-surface-dark: var(--tl-surface-dark);
+  --color-fg: var(--tl-fg);
+  --color-fg-muted: var(--tl-fg-muted);
+  --color-fg-inverse: var(--tl-fg-inverse);
+  --color-border: var(--tl-border);
+  --color-border-strong: var(--tl-border-strong);
+  --color-accent: var(--tl-accent);
+  --color-accent-hover: var(--tl-accent-hover);
+  --color-accent-fg: var(--tl-accent-fg);
+  --color-ring: var(--tl-ring);
+}
+
+:root {
+  --tl-bg: #ffffff;
+  --tl-surface: #ffffff;
+  --tl-surface-subtle: #f5f5f5;
+  --tl-surface-dark: #111111;
+  --tl-fg: #090909;
+  --tl-fg-muted: #737373;
+  --tl-fg-inverse: #fafafa;
+  --tl-border: #e5e5e5;
+  --tl-border-strong: #090909;
+  --tl-accent: #090909;
+  --tl-accent-hover: #262626;
+  --tl-accent-fg: #fafafa;
+  --tl-ring: #090909;
+  color-scheme: light;
+}
+
+.dark {
+  --tl-bg: #090909;
+  --tl-surface: #111111;
+  --tl-surface-subtle: #1a1a1a;
+  --tl-surface-dark: #181818;
+  --tl-fg: #fafafa;
+  --tl-fg-muted: #a3a3a3;
+  --tl-fg-inverse: #090909;
+  --tl-border: #262626;
+  --tl-border-strong: #fafafa;
+  --tl-accent: #fafafa;
+  --tl-accent-hover: #e5e5e5;
+  --tl-accent-fg: #090909;
+  --tl-ring: #fafafa;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--tl-bg);
+    color: var(--tl-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--tl-ring);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes tl-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.tl-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--tl-surface-subtle) 25%,
+    var(--tl-border) 50%,
+    var(--tl-surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: tl-shimmer 1.6s ease-in-out infinite;
+}

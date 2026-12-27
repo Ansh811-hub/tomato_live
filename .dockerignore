@@ -1,0 +1,16 @@
+target/
+bin/
+.git/
+.idea/
+.vscode/
+*.log
+.env
+.env.*
+compose.yaml
+HELP.md
+DEPLOYMENT.md
+DEPLOYMENT-VERCEL-HOBBY.md
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
