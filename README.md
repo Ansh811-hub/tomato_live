@@ -31,7 +31,7 @@ Asynchronous food-delivery backend and role-based web application built with **J
 | Variable | Required | Default / Notes |
 |---|---|---|
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` | Yes | Local compose defaults to `localhost:5433/tomato_live` |
-| `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `REDIS_SSL_ENABLED` | Yes | Local compose defaults to `localhost:6379` |
+| `REDIS_HOST`, `REDIS_PORT`, `REDIS_USERNAME`, `REDIS_PASSWORD`, `REDIS_SSL_ENABLED` | Yes | Local compose defaults to `localhost:6379` (no TLS); Upstash uses `REDIS_USERNAME=default`, `REDIS_SSL_ENABLED=true`, and your rotated token in `REDIS_PASSWORD` |
 | `JWT_SECRET` | **Yes (no fallback)** | Base64-encoded 256-bit+ secret |
 | `PAYMENT_WEBHOOK_SECRET` | **Yes (no fallback)** | HMAC-SHA256 webhook signing secret |
 | `CORS_ALLOWED_ORIGINS` | No | `http://localhost:5173,http://127.0.0.1:5173` |
