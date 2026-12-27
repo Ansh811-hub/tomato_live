@@ -18,8 +18,8 @@ spring:
 
   data:
     redis:
-      connect-timeout: ${REDIS_CONNECT_TIMEOUT:3s}
-      timeout: ${REDIS_TIMEOUT:3s}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:10s}
+      timeout: ${REDIS_TIMEOUT:10s}
 
 server:
   forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}

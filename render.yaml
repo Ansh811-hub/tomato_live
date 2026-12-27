@@ -37,9 +37,9 @@ services:
       - key: REDIS_SSL_ENABLED
         value: "true"
       - key: REDIS_CONNECT_TIMEOUT
-        value: 3s
+        value: 10s
       - key: REDIS_TIMEOUT
-        value: 3s
+        value: 10s
       - key: JWT_SECRET
         sync: false
       - key: PAYMENT_WEBHOOK_SECRET
